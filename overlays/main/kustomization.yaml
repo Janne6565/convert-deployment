@@ -8,4 +8,4 @@ resources:
   - ingress.yaml
 images:
   - name: ghcr.io/janne6565/convert-backend
-    newTag: main-0000000
+    newTag: main-b79f1c3
