@@ -24,3 +24,10 @@ spec:
                 name: convert-backend
                 port:
                   number: 8080
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: convert-frontend
+                port:
+                  number: 80

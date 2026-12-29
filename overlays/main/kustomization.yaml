@@ -1,4 +1,4 @@
-# CI in convert-backend rewrites the image tag on every push to main; ArgoCD then syncs.
+# CI in convert-backend and convert-frontend rewrites the image tags on every push to main; ArgoCD then syncs.
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 namespace: convert
@@ -9,3 +9,5 @@ resources:
 images:
   - name: ghcr.io/janne6565/convert-backend
     newTag: main-b79f1c3
+  - name: ghcr.io/janne6565/convert-frontend
+    newTag: main-1c6a4ca
