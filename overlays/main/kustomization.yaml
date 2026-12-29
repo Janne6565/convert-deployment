@@ -1,0 +1,11 @@
+# CI in convert-backend rewrites the image tag on every push to main; ArgoCD then syncs.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: convert
+resources:
+  - ../../base
+  - authentik.yaml
+  - ingress.yaml
+images:
+  - name: ghcr.io/janne6565/convert-backend
+    newTag: main-0000000

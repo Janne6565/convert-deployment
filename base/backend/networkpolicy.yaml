@@ -1,0 +1,27 @@
+# In: only Traefik, because the backend trusts the X-authentik-username header that Traefik sets.
+# Out: nothing at all. The tools in this pod parse files from people, and a document that wants to
+# fetch something from the cluster or the internet must not get it.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: convert-backend
+  labels:
+    app.kubernetes.io/name: convert
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: convert
+      app.kubernetes.io/component: backend
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels:
+              kubernetes.io/metadata.name: kube-system
+          podSelector:
+            matchLabels:
+              app.kubernetes.io/name: traefik
+      ports:
+        - protocol: TCP
+          port: 8080
+  egress: []

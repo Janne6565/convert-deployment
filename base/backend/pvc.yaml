@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: convert-data
+  labels:
+    app.kubernetes.io/name: convert
+spec:
+  accessModes: ["ReadWriteOnce"]
+  resources:
+    requests:
+      # local-path does not enforce this. The real limit is CONVERT_MIN_FREE_GB on the node's disk.
+      storage: 200Gi
